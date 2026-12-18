@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyAdminSession } from '@/lib/admin-auth';
+import { isValidContentId } from '@/lib/content-id';
 import { commitAndPush, getCurrentStrategy } from '@/lib/git-strategy';
 import path from 'path';
 import fs from 'fs/promises';
@@ -21,6 +22,10 @@ export async function POST(request: NextRequest) {
                 { error: 'ID、タイトル、アーティストは必須です' },
                 { status: 400 }
             );
+        }
+
+        if (!isValidContentId(id)) {
+            return NextResponse.json({ error: 'IDの形式が正しくありません' }, { status: 400 });
         }
 
         const relativePath = `content/songs/${id}.json`;

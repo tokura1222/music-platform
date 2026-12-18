@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
+import { verifyAdminSession } from '@/lib/admin-auth';
 import { getAllMovies } from '@/lib/movies';
 
 export async function GET() {
     try {
-        const cookieStore = await cookies();
-        const token = cookieStore.get('admin_token');
-
-        if (!token) {
+        // The admin_token cookie is only a UI hint and can be set by anyone;
+        // the signed admin_session cookie is the real check.
+        const isAdmin = await verifyAdminSession();
+        if (!isAdmin) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 

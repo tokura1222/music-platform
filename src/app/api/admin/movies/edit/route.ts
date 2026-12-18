@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
+import { verifyAdminSession } from '@/lib/admin-auth';
+import { isValidContentId } from '@/lib/content-id';
 import fs from 'fs/promises';
 import path from 'path';
 import { Movie } from '@/types';
@@ -9,10 +10,10 @@ const MOVIES_DIR = path.join(process.cwd(), 'content/movies');
 
 export async function POST(request: Request) {
     try {
-        const cookieStore = await cookies();
-        const token = cookieStore.get('admin_token');
-
-        if (!token) {
+        // The admin_token cookie is only a UI hint and can be set by anyone;
+        // the signed admin_session cookie is the real check.
+        const isAdmin = await verifyAdminSession();
+        if (!isAdmin) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
@@ -21,6 +22,10 @@ export async function POST(request: Request) {
         // 必須フィールドのチェック
         if (!data.id || !data.title || !data.artist || !data.youtubeId) {
             return NextResponse.json({ error: 'Missing required fields: id, title, artist, youtubeId' }, { status: 400 });
+        }
+
+        if (!isValidContentId(data.id)) {
+            return NextResponse.json({ error: 'Invalid movie ID' }, { status: 400 });
         }
 
         // --- 1. 既存データの取得 ---

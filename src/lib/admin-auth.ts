@@ -39,7 +39,11 @@ export function verifySessionToken(token: string): boolean {
             .update(base64Payload)
             .digest('base64url');
 
-        if (signature !== expectedSignature) return false;
+        const given = Buffer.from(signature);
+        const expected = Buffer.from(expectedSignature);
+        if (given.length !== expected.length || !crypto.timingSafeEqual(given, expected)) {
+            return false;
+        }
 
         const payload = JSON.parse(Buffer.from(base64Payload, 'base64url').toString());
         if (payload.exp < Date.now()) return false;
