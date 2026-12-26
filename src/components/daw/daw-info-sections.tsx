@@ -1,6 +1,5 @@
-import Link from 'next/link';
 import { FaqList } from '@/components/site/faq-list';
-import { COMPANION_DAWS, FAQS, FEATURES, PLANS, ROADMAP, SPECS } from '@/data/daw-info';
+import { COMPANION_DAWS, FAQS, FEATURES, ROADMAP, SPECS } from '@/data/daw-info';
 
 const Provisional = () => (
   <span className="font-mono-zion ml-3 rounded-sm border border-border px-1.5 py-0.5 align-middle text-[10px] font-semibold tracking-widest text-muted-foreground">
@@ -72,40 +71,12 @@ export function SpecsSection() {
   );
 }
 
-export function PricingSection() {
-  return (
-    <section>
-      <H2 provisional>価格</H2>
-      <p className="mt-2 text-sm text-muted-foreground">金額・販売形態は仮です。確定までに変わります。</p>
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
-        {PLANS.map((p) => (
-          <div key={p.name} className="rounded border border-border bg-card p-6">
-            <p className="font-semibold">{p.name}</p>
-            <p className="font-mono-zion mt-3 text-3xl font-bold">{p.price}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{p.note}</p>
-            <ul className="mt-4 space-y-1 text-sm text-muted-foreground">
-              {p.points.map((pt) => (
-                <li key={pt} className="before:mr-2 before:content-['—']">{pt}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <p className="mt-4 text-xs text-muted-foreground">
-        販売はクレジットカード等の決済(Stripe)を予定しています。販売条件は
-        <Link href="/legal/tokushoho" className="underline underline-offset-2 hover:text-foreground">特定商取引法に基づく表記</Link>
-        をご覧ください。
-      </p>
-    </section>
-  );
-}
-
 export function RoadmapSection() {
   return (
     <section>
       <H2 provisional>ロードマップ</H2>
       <p className="mt-2 text-sm text-muted-foreground">時期は未定です。順番も変わる場合があります。</p>
-      <ol className="mt-6 grid gap-px overflow-hidden rounded border border-border bg-border md:grid-cols-4">
+      <ol className="mt-6 grid gap-px overflow-hidden rounded border border-border bg-border md:grid-cols-3">
         {ROADMAP.map((r, i) => (
           <li key={r.stage} className={`p-5 ${r.current ? 'bg-primary text-primary-foreground' : 'bg-card'}`}>
             <p className="font-mono-zion text-[10px] tracking-widest opacity-70">{String(i + 1).padStart(2, '0')}{r.current ? ' · NOW' : ''}</p>

@@ -2,18 +2,15 @@ import type { Metadata } from 'next';
 import { SiteShell, SiteHeader, SiteFooter } from '@/components/site/site-chrome';
 import { FaqList } from '@/components/site/faq-list';
 import { ClipsHero } from '@/components/site/clips-hero';
-import Link from 'next/link';
-import { TrackedLink } from '@/components/site/tracked-link';
-import { ZION_CHECKOUT_URL } from '@/lib/site-config';
-import { FORM_URL, FLOW, FEATURES, CONDITIONS, PRICING_NOTE, PLANS, FAQS } from '@/data/zion-info';
+import { FORM_URL, FLOW, FEATURES, CONDITIONS, FAQS } from '@/data/zion-info';
 
 export const metadata: Metadata = {
   title: { absolute: 'Zion 切り抜き｜長い配信を字幕つき縦型ショートに' },
-  description: '配信者・講義向け。権利のある動画を渡すだけで、字幕つき縦型ショートをAIが作成。無料お試しあり',
+  description: '長い配信や講義から、字幕つき縦型ショートをAIが作成。精度を確かめている段階で、無料で試してくれるテスト協力者を募集中',
   alternates: { canonical: '/apps/zion' },
   openGraph: {
     title: 'Zion 切り抜き｜長い配信を字幕つき縦型ショートに',
-    description: '配信者・講義向け。権利のある動画を渡すだけで、字幕つき縦型ショートをAIが作成。無料お試しあり',
+    description: '長い配信や講義から、字幕つき縦型ショートをAIが作成。精度を確かめている段階で、無料で試してくれるテスト協力者を募集中',
     url: 'https://www.zion-online.com/apps/zion',
     siteName: 'Zion Online',
     locale: 'ja_JP',
@@ -23,7 +20,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Zion 切り抜き｜長い配信を字幕つき縦型ショートに',
-    description: '配信者・講義向け。権利のある動画を渡すだけで、字幕つき縦型ショートをAIが作成。無料お試しあり',
+    description: '長い配信や講義から、字幕つき縦型ショートをAIが作成。精度を確かめている段階で、無料で試してくれるテスト協力者を募集中',
     images: ['/apps/zion/og_1200x630.png'],
   },
 };
@@ -38,9 +35,9 @@ const jsonLd = {
       name: 'Zion 切り抜き',
       applicationCategory: 'MultimediaApplication',
       operatingSystem: 'Web',
-      description: '配信者・講義向け。権利のある動画を渡すだけで、字幕つき縦型ショートをAIが作成。無料お試しあり',
+      description: '長い配信や講義から、字幕つき縦型ショートをAIが作成。精度を確かめている段階で、無料で試してくれるテスト協力者を募集中',
       url: PAGE_URL,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY', description: '無料お試し（先着3名さま）' },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY', description: 'テスト協力者は無料。テスト期間中、料金はいただきません' },
     },
     {
       '@type': 'FAQPage',
@@ -49,7 +46,7 @@ const jsonLd = {
   ],
 };
 
-function PrimaryCta({ label = '無料お試しに申し込む' }: { label?: string }) {
+function PrimaryCta({ label = 'テストに申し込む' }: { label?: string }) {
   return (
     <a
       href={FORM_URL}
@@ -71,7 +68,7 @@ export default function ZionAppPage() {
         <section className="grid gap-10 md:grid-cols-[1.1fr_1fr] md:items-center">
           <div className="space-y-6">
             <p className="font-mono-zion flex items-center gap-2 text-xs tracking-widest">
-              <span className="rounded-sm border border-foreground px-1.5 py-0.5 font-semibold">FREE TRIAL</span>
+              <span className="rounded-sm border border-foreground px-1.5 py-0.5 font-semibold">テスト協力者を募集中</span>
               <span className="text-muted-foreground">Zion 切り抜き</span>
             </p>
             <h1 className="text-4xl font-bold leading-[1.15] tracking-tight md:text-5xl">
@@ -84,13 +81,16 @@ export default function ZionAppPage() {
             <p className="text-muted-foreground md:text-lg">
               見どころの選定・縦型化・字幕まで。あなたがやるのは、権利のある動画を渡すことだけです。
             </p>
+            <p className="text-sm text-muted-foreground">
+              切り抜きと文字起こしの精度を確かめている段階です。権利をお持ちの60分以内の動画で、無料で試してくれる方を数人募集しています。
+            </p>
             <div className="flex flex-wrap items-center gap-4">
               <PrimaryCta />
               <a href="#flow" className="inline-block rounded border border-border px-5 py-3 font-semibold transition hover:border-foreground">
                 流れを見る ↓
               </a>
             </div>
-            <p className="text-xs text-muted-foreground">先着3名さま無料・60分以内の動画1本</p>
+            <p className="text-xs text-muted-foreground">無料・60分以内の動画1本</p>
           </div>
           <ClipsHero />
         </section>
@@ -137,7 +137,7 @@ export default function ZionAppPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold">無料お試しの条件</h2>
+          <h2 className="text-2xl font-bold">テスト協力の条件</h2>
           <dl className="mt-6 divide-y divide-border border-y border-border">
             {CONDITIONS.map(([k, v]) => (
               <div key={k} className="grid gap-1 py-4 md:grid-cols-[12rem_1fr] md:gap-6">
@@ -146,52 +146,6 @@ export default function ZionAppPage() {
               </div>
             ))}
           </dl>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-bold">
-            料金
-            <span className="font-mono-zion ml-3 rounded-sm border border-border px-1.5 py-0.5 align-middle text-[10px] font-semibold tracking-widest text-muted-foreground">仮</span>
-          </h2>
-          <p className="mt-2 text-sm text-muted-foreground">{PRICING_NOTE}</p>
-          <div className="mt-6 grid gap-4 md:max-w-2xl md:grid-cols-2">
-            {PLANS.map((p) => (
-              <div key={p.name} className="flex flex-col justify-between rounded border border-border bg-card p-6">
-                <div>
-                  <p className="font-semibold">{p.name}</p>
-                  <p className="font-mono-zion mt-3 text-2xl font-bold">{p.price}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{p.note}</p>
-                </div>
-                <div className="mt-6">
-                  {p.paid ? (
-                    ZION_CHECKOUT_URL ? (
-                      <TrackedLink
-                        href={ZION_CHECKOUT_URL}
-                        event="begin_checkout"
-                        eventParams={{ item_name: 'zion-clips' }}
-                        className="inline-block rounded bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
-                      >
-                        購入する
-                      </TrackedLink>
-                    ) : (
-                      <span className="inline-block rounded border border-border px-5 py-3 text-sm font-semibold text-muted-foreground" aria-disabled="true">
-                        販売準備中
-                      </span>
-                    )
-                  ) : (
-                    <PrimaryCta label="無料お試しに申し込む" />
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-xs text-muted-foreground">
-            お支払いはクレジットカード等(Stripe)です。購入前に
-            <Link href="/legal/tokushoho" className="underline underline-offset-2 hover:text-foreground">特定商取引法に基づく表記</Link>
-            と
-            <Link href="/legal/terms" className="underline underline-offset-2 hover:text-foreground">利用規約</Link>
-            をご確認ください。
-          </p>
         </section>
 
         <section className="rounded border border-border bg-card p-8 text-center md:p-12">

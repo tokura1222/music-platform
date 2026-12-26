@@ -36,9 +36,9 @@ const apps = [
   {
     href: '/apps/zion',
     title: 'Zion 切り抜き',
-    badge: '無料お試し(先着3名)',
+    badge: 'テスト協力者を募集中',
     desc: '長い配信や講義を、字幕つきの縦型ショートにAIで切り抜きます。',
-    cta: 'お試しの条件を見る',
+    cta: 'テストの条件を見る',
     visual: <ClipsVisual />,
   },
 ];

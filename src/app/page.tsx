@@ -39,7 +39,7 @@ const rows = [
     href: '/apps/zion',
     label: 'APP',
     title: 'Zion 切り抜き',
-    badge: '無料お試し',
+    badge: 'テスト協力者を募集中',
     desc: '長い配信や講義を、字幕つきの縦型ショートにAIで切り抜きます。',
     visual: <ClipsVisual />,
   },

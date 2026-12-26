@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { StemDemo } from '@/components/daw/stem-demo';
 import { HeroLanes, FlowLanes } from '@/components/daw/daw-sections';
-import { FeatureTable, CompanionSection, SpecsSection, PricingSection, RoadmapSection, FaqSection } from '@/components/daw/daw-info-sections';
+import { FeatureTable, CompanionSection, SpecsSection, RoadmapSection, FaqSection } from '@/components/daw/daw-info-sections';
 import { FAQS } from '@/data/daw-info';
 import { DAW_WAITLIST_URL } from '@/lib/site-config';
 import { SiteShell, SiteHeader, SiteFooter } from '@/components/site/site-chrome';
@@ -118,7 +118,6 @@ export default function ZionDawPage() {
         <FeatureTable />
         <CompanionSection />
         <SpecsSection />
-        <PricingSection />
         <RoadmapSection />
         <FaqSection />
 
