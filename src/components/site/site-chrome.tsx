@@ -7,20 +7,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-border">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-        <Link href="/" className="flex items-center gap-3 text-lg font-bold tracking-tight">
-          <span aria-hidden className="flex gap-0.5">
-            <i className="block h-4 w-1 bg-stem-vocal" />
-            <i className="block h-4 w-1 bg-stem-bass" />
-            <i className="block h-4 w-1 bg-stem-drums" />
-            <i className="block h-4 w-1 bg-stem-other" />
-          </span>
+    <header>
+      <div aria-hidden className="zion-band" />
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 px-6 py-2">
+        <Link href="/" className="font-head-zion flex min-h-[44px] items-center text-xl">
           Zion Online
         </Link>
-        <nav className="flex gap-6 text-sm text-muted-foreground">
-          <Link href="/music" className="hover:text-foreground">Music</Link>
-          <Link href="/apps" className="hover:text-foreground">Apps</Link>
+        <nav className="flex gap-6 text-[0.95rem]">
+          <Link href="/music" className="flex min-h-[44px] items-center decoration-2 underline-offset-4 hover:underline">Music</Link>
+          <Link href="/apps" className="flex min-h-[44px] items-center decoration-2 underline-offset-4 hover:underline">Apps</Link>
         </nav>
       </div>
     </header>

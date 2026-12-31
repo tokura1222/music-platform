@@ -59,25 +59,32 @@
   }
 }
 
+/* Subset: Latin letters and the kana/kanji in the top page's headings only. New headings need a new subset. */
+@font-face {
+  font-family: "Dela Gothic One";
+  src: url("/fonts/dela-gothic-one-subset.woff2") format("woff2");
+  font-display: swap;
+}
+
 /* ---- Zion site theme (hub / apps / legal). Scoped so /music shell is unaffected. ---- */
 @layer base {
   .zion-theme {
-    /* paper & ink */
-    --background: 42 33% 94%;
-    --foreground: 30 14% 10%;
-    --card: 42 30% 97%;
-    --card-foreground: 30 14% 10%;
-    --primary: 30 14% 10%;
-    --primary-foreground: 42 33% 94%;
-    --secondary: 40 22% 88%;
-    --secondary-foreground: 30 14% 10%;
-    --muted: 40 22% 88%;
-    --muted-foreground: 30 8% 38%;
-    --accent: 40 22% 88%;
-    --accent-foreground: 30 14% 10%;
-    --border: 36 14% 78%;
-    --input: 36 14% 78%;
-    --ring: 30 14% 10%;
+    /* cream, ink and green, from the lion logo */
+    --background: 39 92% 95%;
+    --foreground: 60 18% 3%;
+    --card: 42 100% 98%;
+    --card-foreground: 60 18% 3%;
+    --primary: 60 18% 3%;
+    --primary-foreground: 39 92% 95%;
+    --secondary: 40 58% 89%;
+    --secondary-foreground: 60 18% 3%;
+    --muted: 40 58% 89%;
+    --muted-foreground: 38 11% 34%;
+    --accent: 40 58% 89%;
+    --accent-foreground: 60 18% 3%;
+    --border: 39 38% 80%;
+    --input: 39 38% 80%;
+    --ring: 137 72% 25%;
     --radius: 0.25rem;
     /* stem colors: the site's signature palette */
     --stem-vocal: 42 88% 48%;
@@ -87,6 +94,19 @@
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+  }
+  .zion-theme .font-head-zion {
+    font-family: "Dela Gothic One", "Hiragino Kaku Gothic StdN", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+    font-weight: 400;
+  }
+  /* the one place the logo's three colours run across the page */
+  .zion-theme .zion-band {
+    height: 6px;
+    background: linear-gradient(90deg, #c4151e 0 33.33%, #f0b62e 33.33% 66.66%, #12702c 66.66%);
+  }
+  .zion-theme :focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 3px;
   }
   .zion-theme .font-mono-zion {
     font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;

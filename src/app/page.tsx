@@ -1,8 +1,10 @@
 import Link from 'next/link';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { SiteShell, SiteHeader, SiteFooter } from '@/components/site/site-chrome';
-import { StemsVisual, ClipsVisual, MusicVisual } from '@/components/site/app-visuals';
 import { SITE_URL } from '@/lib/site-config';
+import styles from './hub.module.css';
+
+export const viewport: Viewport = { themeColor: '#fef6e7' };
 
 export const metadata: Metadata = {
   title: { absolute: 'Zion Online｜音楽とアプリのハブ' },
@@ -15,13 +17,13 @@ export const metadata: Metadata = {
     siteName: 'Zion Online',
     locale: 'ja_JP',
     type: 'website',
-    images: [{ url: '/og/hub_1200x630.png', width: 1200, height: 630, alt: 'Zion Online' }],
+    images: [{ url: '/og/hub-lion_1200x630.jpg', width: 1200, height: 630, alt: 'Zion Online' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Zion Online｜音楽とアプリのハブ',
     description: 'レゲエ音楽と、配信・講義の切り抜きアプリを届けるサイト',
-    images: ['/og/hub_1200x630.png'],
+    images: ['/og/hub-lion_1200x630.jpg'],
   },
 };
 
@@ -42,83 +44,108 @@ const jsonLd = {
       '@id': `${SITE_URL}/#organization`,
       name: 'Zion Online',
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/logo.png`,
+      logo: `${SITE_URL}/icon.png`,
     },
   ],
 };
 
-const rows = [
-  {
-    no: '01',
-    href: '/apps/daw',
-    label: 'APP',
-    title: 'Zion DAW',
-    badge: '製作中',
-    desc: '音源を分離して、差し替えて、もう一度ミックスするデスクトップDAW。',
-    visual: <StemsVisual />,
-  },
-  {
-    no: '02',
-    href: '/apps/zion',
-    label: 'APP',
-    title: 'Zion 切り抜き',
-    badge: 'テスト協力者を募集中',
-    desc: '長い配信や講義を、字幕つきの縦型ショートにAIで切り抜きます。',
-    visual: <ClipsVisual />,
-  },
-  {
-    no: '03',
-    href: '/music',
-    label: 'MUSIC',
-    title: 'Music',
-    badge: '無料',
-    desc: 'AIで制作したレゲエ楽曲・映像を無料で楽しめる音楽サイト。',
-    visual: <MusicVisual />,
-  },
-];
+const covers = [
+  ['himeji-city', 'Himeji-city'],
+  ['47-prefecture-shrine', '47 Prefecture Shrine'],
+  ['one-love', 'One Love'],
+  ['rock-away', 'Rock away'],
+] as const;
 
+/** One long recording, with the three picked moments in colour. */
+const RECORDING = '...rr.....yy......gg....'.split('');
+const PICKED: Record<string, string> = { r: styles.red, y: styles.yellow, g: styles.green };
+
+/* Images here are already sized for the layout, so they skip the image optimizer. */
+/* eslint-disable @next/next/no-img-element */
 export default function HubPage() {
   return (
     <SiteShell>
+      <link rel="preload" href="/fonts/dela-gothic-one-subset.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader />
-      <main className="mx-auto max-w-5xl px-6 py-16 md:py-24">
-        <p className="font-mono-zion text-xs tracking-widest text-muted-foreground">ZION ONLINE</p>
-        <h1 className="mt-4 text-4xl font-bold leading-[1.15] tracking-tight md:text-6xl">
-          音楽と、
-          <br />
-          音のためのアプリ。
-        </h1>
-        <p className="mt-6 max-w-xl text-muted-foreground md:text-lg">
-          レゲエ音楽と、配信・講義の切り抜きアプリを届けるサイトです。
-        </p>
+      <main className={styles.main}>
+        <section className={`${styles.wrap} ${styles.hero}`}>
+          <img
+            src="/hub/zion-lion-1360.webp"
+            srcSet="/hub/zion-lion-720.webp 720w, /hub/zion-lion-1360.webp 1360w"
+            sizes="(max-width: 820px) calc(100vw - 3rem), 760px"
+            width={1360}
+            height={860}
+            alt="Zion-online"
+            fetchPriority="high"
+          />
+          <h1>
+            <span>音楽と、</span>
+            <span>音のための</span>
+            <span>アプリ。</span>
+          </h1>
+          <p>レゲエ音楽と、配信・講義の切り抜きアプリを届けるサイトです。</p>
+        </section>
 
-        <ol className="mt-16 border-t border-border">
-          {rows.map((r) => (
-            <li key={r.href}>
-              <Link
-                href={r.href}
-                className="group grid gap-5 border-b border-border py-8 transition hover:bg-card md:grid-cols-[6rem_1fr_18rem] md:items-center md:gap-8 md:px-4"
-              >
-                <div className="flex items-baseline gap-3 md:block">
-                  <span className="font-mono-zion text-3xl font-bold leading-none">{r.no}</span>
-                  <span className="font-mono-zion block text-[10px] tracking-widest text-muted-foreground">{r.label}</span>
-                </div>
-                <div>
-                  <h2 className="flex flex-wrap items-center gap-3 text-2xl font-bold">
-                    {r.title}
-                    <span className="font-mono-zion rounded-sm border border-border px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-muted-foreground">
-                      {r.badge}
-                    </span>
-                  </h2>
-                  <p className="mt-2 text-sm text-muted-foreground">{r.desc}</p>
-                  <p className="mt-3 text-sm font-semibold underline-offset-4 group-hover:underline">見る →</p>
-                </div>
-                {r.visual}
+        <section className={styles.music}>
+          <div className={styles.wrap}>
+            <h2>Music</h2>
+            <p className={styles.sub}>AIで制作したレゲエの楽曲と映像を、無料で楽しめます。</p>
+            <div className={styles.listen}>
+              <Link href="/music/movies">
+                <img src="/hub/movie-japan-tour.webp" width={960} height={540} alt="" loading="lazy" />
+                <span>映像：JAPAN TOUR! - Anime Music Video</span>
               </Link>
+              <ul>
+                {covers.map(([file, title]) => (
+                  <li key={file}>
+                    <Link href="/music">
+                      <img src={`/hub/cover-${file}.webp`} width={520} height={520} alt="" loading="lazy" />
+                      <span>{title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Link href="/music" className={styles.btn}>曲を聴く</Link>
+          </div>
+        </section>
+
+        <section className={`${styles.wrap} ${styles.apps}`}>
+          <h2>Apps</h2>
+          <p className={styles.sub}>音と映像を、AIで扱いやすくするアプリです。</p>
+          <ul>
+            <li>
+              <div>
+                <h3>Zion DAW</h3>
+                <p className={styles.quiet}>製作中</p>
+                <p>音源を分離して、差し替えて、もう一度ミックスするデスクトップDAW。</p>
+                <Link href="/apps/daw" className={styles.btn}>Zion DAWを見る</Link>
+              </div>
+              <img
+                className={styles.visual}
+                src="/hub/daw-lanes-narrow.webp"
+                width={540}
+                height={254}
+                alt="Zion DAWの画面。コード、ベース、メロディ、ドラムの4つのトラックが並んでいる"
+                loading="lazy"
+              />
             </li>
-          ))}
-        </ol>
+            <li>
+              <div>
+                <h3>Zion 切り抜き</h3>
+                <p className={styles.state}>テスト協力者を募集中</p>
+                <p>長い配信や講義を、字幕つきの縦型ショートにAIで切り抜きます。</p>
+                <Link href="/apps/zion" className={`${styles.btn} ${styles.solid}`}>テストの条件を見る</Link>
+              </div>
+              <div className={`${styles.visual} ${styles.cut}`} role="img" aria-label="長い動画から見どころを3か所選ぶイメージ図">
+                {RECORDING.map((c, i) => (
+                  <i key={i} className={PICKED[c]} />
+                ))}
+              </div>
+            </li>
+          </ul>
+        </section>
       </main>
       <SiteFooter />
     </SiteShell>

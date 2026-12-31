@@ -30,17 +30,3 @@ export function ClipsVisual() {
     </div>
   );
 }
-
-export function MusicVisual() {
-  return (
-    <div className="flex h-16 items-end gap-1" aria-hidden>
-      {[40, 70, 55, 90, 35, 80, 60, 100, 45, 75, 50, 85].map((h, i) => (
-        <span
-          key={i}
-          className={['bg-stem-vocal', 'bg-stem-bass', 'bg-stem-drums', 'bg-stem-other'][i % 4]}
-          style={{ height: `${h}%`, width: '0.5rem' }}
-        />
-      ))}
-    </div>
-  );
-}
