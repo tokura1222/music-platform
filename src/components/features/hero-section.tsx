@@ -4,6 +4,7 @@ import { Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Track } from "@/types"
 import { useAudio } from "@/context/AudioContext"
+import { CoverImage } from "@/components/features/cover-image"
 
 interface HeroSectionProps {
     track: Track
@@ -16,10 +17,16 @@ export function HeroSection({ track }: HeroSectionProps) {
     return (
         <div className="relative h-[400px] w-full overflow-hidden rounded-xl">
             {/* Background Image with Gradient */}
-            <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: `url(${track.coverPath || '/images/default-cover.jpg'})` }} // Modified image path
-            >
+            <div className="absolute inset-0">
+                {track.coverPath && (
+                    <CoverImage
+                        src={track.coverPath}
+                        alt=""
+                        sizes="(min-width: 768px) 80vw, 100vw"
+                        eager
+                        className="object-cover"
+                    />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
                 <div className="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent" />
             </div>

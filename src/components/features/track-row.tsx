@@ -5,6 +5,7 @@ import { Track } from "@/types"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 import { useAudio } from "@/context/AudioContext"
+import { CoverImage } from "@/components/features/cover-image"
 import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
 import { useDuration } from "@/hooks/useDuration"
@@ -98,7 +99,7 @@ export function TrackRow({ track, index, playlist }: TrackRowProps) {
             {/* Cover */}
             <div className="h-10 w-10 flex-none overflow-hidden rounded bg-muted">
                 {track.coverPath ? (
-                    <img src={track.coverPath} alt={track.title} className="h-full w-full object-cover" />
+                    <CoverImage src={track.coverPath} alt={track.title} size={40} className="h-full w-full object-cover" />
                 ) : (
                     <div className="h-full w-full bg-secondary" />
                 )}

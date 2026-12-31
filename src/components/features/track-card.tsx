@@ -4,6 +4,7 @@ import { Play, Pause } from "lucide-react"
 import { Track } from "@/types"
 import { Button } from "@/components/ui/button"
 import { useAudio } from "@/context/AudioContext"
+import { CoverImage } from "@/components/features/cover-image"
 import { cn } from "@/lib/utils"
 
 interface TrackCardProps {
@@ -22,9 +23,10 @@ export function TrackCard({ track, className, playlist }: TrackCardProps) {
             {/* Cover Image Container */}
             <div className="relative aspect-square overflow-hidden rounded-md bg-muted">
                 {track.coverPath ? (
-                    <img
+                    <CoverImage
                         src={track.coverPath}
                         alt={track.title}
+                        size={240}
                         className="h-full w-full object-contain bg-black/20 transition-all duration-300 group-hover:scale-105"
                     />
                 ) : (

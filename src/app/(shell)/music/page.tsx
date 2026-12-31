@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/features/hero-section"
 import { TrackCard } from "@/components/features/track-card"
 import { TrackRow } from "@/components/features/track-row"
 import { getAllTracks } from "@/lib/tracks"
+import { SITE_URL } from "@/lib/site-config"
 import type { Metadata } from "next"
 
 /** Self-canonical on /music only (not inherited by /music/* subpages). */
@@ -12,6 +13,29 @@ export const metadata: Metadata = {
 }
 
 export const dynamic = 'force-dynamic'
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${SITE_URL}/music#webpage`,
+      name: 'レゲエ音楽を無料で聴く｜Zion Online Music',
+      url: `${SITE_URL}/music`,
+      description: 'AIで制作したレゲエ楽曲・映像を無料で聴ける音楽サイト。',
+      inLanguage: 'ja',
+      isAccessibleForFree: true,
+      isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Zion Online', url: `${SITE_URL}/` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Zion Online', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Music', item: `${SITE_URL}/music` },
+      ],
+    },
+  ],
+}
 
 export default async function HomePage() {
   const tracks = await getAllTracks()
@@ -36,6 +60,7 @@ export default async function HomePage() {
 
   return (
     <div className="h-full px-4 py-6 lg:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="space-y-8">
         {/* Hero Section */}
         <section>

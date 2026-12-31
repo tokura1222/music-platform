@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SiteShell, SiteHeader, SiteFooter } from '@/components/site/site-chrome';
 import { StemsVisual, ClipsVisual, MusicVisual } from '@/components/site/app-visuals';
+import { SITE_URL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: { absolute: 'Zion Online｜音楽とアプリのハブ' },
@@ -22,6 +23,28 @@ export const metadata: Metadata = {
     description: 'レゲエ音楽と、配信・講義の切り抜きアプリを届けるサイト',
     images: ['/og/hub_1200x630.png'],
   },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'Zion Online',
+      url: `${SITE_URL}/`,
+      description: 'レゲエ音楽と、配信・講義の切り抜きアプリを届けるサイト',
+      inLanguage: 'ja',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Zion Online',
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/logo.png`,
+    },
+  ],
 };
 
 const rows = [
@@ -57,6 +80,7 @@ const rows = [
 export default function HubPage() {
   return (
     <SiteShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader />
       <main className="mx-auto max-w-5xl px-6 py-16 md:py-24">
         <p className="font-mono-zion text-xs tracking-widest text-muted-foreground">ZION ONLINE</p>

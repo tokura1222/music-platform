@@ -6,6 +6,7 @@ import { Slider } from "@/components/ui/slider"
 import { cn } from "@/lib/utils"
 import { useAudio, useAudioTime } from "@/context/AudioContext"
 import { useState, useEffect } from "react"
+import { CoverImage } from "@/components/features/cover-image"
 
 interface PlayerProps extends React.HTMLAttributes<HTMLDivElement> { }
 
@@ -42,7 +43,7 @@ export function Player({ className }: React.HTMLAttributes<HTMLDivElement>) {
                     <>
                         <div className="h-14 w-14 flex-none overflow-hidden rounded-md bg-muted">
                             {currentTrack.coverPath ? (
-                                <img src={currentTrack.coverPath} alt={currentTrack.title} className="h-full w-full object-cover" />
+                                <CoverImage src={currentTrack.coverPath} alt={currentTrack.title} size={56} className="h-full w-full object-cover" />
                             ) : (
                                 <div className="h-full w-full bg-primary/20 flex items-center justify-center">
                                     <ListMusic className="h-6 w-6 text-primary" />

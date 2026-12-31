@@ -14,14 +14,11 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/**/*': ['./content/**/*', './public/music/**/*'],
   },
-  // Ensure images from external sources (if user uploads via admin) are allowed
+  // Only uploaded covers go through the image optimizer. Covers on other hosts use a plain <img>.
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**', // Allow all for now since user can add any cover via URL or local
-      }
-    ]
+    localPatterns: [{ pathname: '/music/**', search: '' }],
+    remotePatterns: [],
+    minimumCacheTTL: 60 * 60 * 24 * 31, // uploads get a new file name each time
   }
 };
 
