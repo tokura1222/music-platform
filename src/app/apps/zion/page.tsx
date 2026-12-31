@@ -3,6 +3,7 @@ import { SiteShell, SiteHeader, SiteFooter } from '@/components/site/site-chrome
 import { FaqList } from '@/components/site/faq-list';
 import { ClipsHero } from '@/components/site/clips-hero';
 import { FORM_URL, FLOW, FEATURES, CONDITIONS, FAQS } from '@/data/zion-info';
+import { CONTACT_EMAIL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: { absolute: 'Zion 切り抜き｜長い配信を字幕つき縦型ショートに' },
@@ -161,7 +162,7 @@ export default function ZionAppPage() {
         </section>
 
         <p className="text-center text-sm text-muted-foreground">
-          取材・提携などのご相談は、メール窓口を準備中です。
+          お問い合わせは <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-foreground">{CONTACT_EMAIL}</a> へ。
         </p>
       </main>
       <SiteFooter>
