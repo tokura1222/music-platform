@@ -4,6 +4,7 @@
 
 ## 1. 事前に済ませること(販売開始前に必須)
 - [ ] `src/lib/site-config.ts` の販売者情報(`SELLER`)と `ZION_DELIVERY_NOTE` を実際の内容に書き換える
+- [ ] `src/lib/site-config.ts` の `SALES_OPEN` を `true` にし、特定商取引法に基づく表記のページを公開する
 - [ ] `/legal/tokushoho`・`/legal/privacy`・`/legal/terms` の「【要記入】」と雛形を確認し、必要なら専門家のレビューを受ける
 - [ ] `src/data/zion-info.ts` の料金(`PLANS`)を確定価格にし、「仮」表示を外す(料金セクションの見出しバッジは `src/app/apps/zion/page.tsx`)
 

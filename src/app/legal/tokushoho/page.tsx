@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { LegalLayout } from '@/components/site/legal-layout';
-import { SELLER } from '@/lib/site-config';
+import { SALES_OPEN, SELLER } from '@/lib/site-config';
 
-export const metadata: Metadata = {
-  title: '特定商取引法に基づく表記',
-  alternates: { canonical: '/legal/tokushoho' },
-};
+export const metadata: Metadata = SALES_OPEN
+  ? { title: '特定商取引法に基づく表記', alternates: { canonical: '/legal/tokushoho' } }
+  : { title: 'ページが見つかりません' };
 
 const rows: [string, React.ReactNode][] = [
   ['販売事業者', SELLER.name],
@@ -24,6 +24,8 @@ const rows: [string, React.ReactNode][] = [
 ];
 
 export default function TokushohoPage() {
+  if (!SALES_OPEN) notFound();
+
   return (
     <LegalLayout title="特定商取引法に基づく表記" updated="2026-11-02(ドラフト)">
       <p className="rounded border border-border bg-card px-4 py-3 text-xs text-muted-foreground">

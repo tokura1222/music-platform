@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { LegalLayout, Clause } from '@/components/site/legal-layout';
+import { SALES_OPEN } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: '利用規約',
@@ -25,7 +26,11 @@ export default function TermsPage() {
         <p>当サイトが提供するアプリは、購入者個人または購入時に定めた範囲に対し、非独占的・譲渡不能な利用権を許諾するものです。リバースエンジニアリング、ライセンスキーの共有・転売は禁止します。</p>
       </Clause>
       <Clause title="第5条(料金・支払い・返金)">
-        <p>料金および支払い方法は各購入ページに表示します。返品・返金・解約については「特定商取引法に基づく表記」に従います。</p>
+        {SALES_OPEN ? (
+          <p>料金および支払い方法は各購入ページに表示します。返品・返金・解約については「特定商取引法に基づく表記」に従います。</p>
+        ) : (
+          <p>現在、当サイトでは有料の商品・サービスを販売していません。販売を始めるときは、料金、支払い方法、返品・返金・解約の条件を購入ページに表示します。</p>
+        )}
       </Clause>
       <Clause title="第6条(禁止事項)">
         <ul className="list-disc pl-6">

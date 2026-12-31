@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SALES_OPEN } from '@/lib/site-config';
 
 /** Wraps site pages (hub / apps / legal) in the Zion theme. Not used by the /music shell. */
 export function SiteShell({ children }: { children: React.ReactNode }) {
@@ -22,11 +23,11 @@ export function SiteHeader() {
   );
 }
 
-const legalLinks = [
-  ['/legal/tokushoho', '特定商取引法に基づく表記'],
+const legalLinks: [string, string][] = [
+  ...(SALES_OPEN ? [['/legal/tokushoho', '特定商取引法に基づく表記'] as [string, string]] : []),
   ['/legal/privacy', 'プライバシーポリシー'],
   ['/legal/terms', '利用規約'],
-] as const;
+];
 
 export function SiteFooter({ children }: { children?: React.ReactNode }) {
   return (

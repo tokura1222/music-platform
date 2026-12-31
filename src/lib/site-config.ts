@@ -7,6 +7,12 @@ export const PENDING = '【要記入】';
 
 export const SITE_URL = 'https://www.zion-online.com';
 
+/**
+ * Whether anything is sold on the site. While false, the 特定商取引法に基づく表記 page returns 404
+ * and the footer, sitemap and terms leave it out. Set to true, with SELLER filled in, before selling.
+ */
+export const SALES_OPEN: boolean = false;
+
 /** Waitlist form (e.g. a Notion/Google form). Set NEXT_PUBLIC_DAW_WAITLIST_URL in Vercel. */
 export const DAW_WAITLIST_URL = process.env.NEXT_PUBLIC_DAW_WAITLIST_URL ?? '';
 
